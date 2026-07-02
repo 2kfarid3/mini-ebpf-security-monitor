@@ -1,0 +1,43 @@
+{
+  "settings": {
+    "log_all_events": false
+  },
+  "watch_commands": [
+    "python",
+    "python3",
+    "bash",
+    "sh",
+    "sudo",
+    "nc",
+    "ncat",
+    "curl",
+    "ssh"
+  ],
+  "rules": [
+    {
+      "name": "Netcat execution detected",
+      "severity": "WARNING",
+      "type": "command",
+      "commands": ["nc", "ncat"]
+    },
+    {
+      "name": "Shell spawned by Python",
+      "severity": "WARNING",
+      "type": "parent_child",
+      "parents": ["python", "python3"],
+      "children": ["sh"]
+    },
+    {
+      "name": "Privileged command executed",
+      "severity": "PRIVILEGED",
+      "type": "command",
+      "commands": ["sudo"]
+    },
+    {
+      "name": "Network-related command executed",
+      "severity": "INFO",
+      "type": "command",
+      "commands": ["curl", "ssh"]
+    }
+  ]
+}
